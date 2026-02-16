@@ -3,7 +3,7 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { MarketingInput, DiagnosisResult } from "./types";
 
 export const analyzeMarketingStructure = async (input: MarketingInput): Promise<DiagnosisResult> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || "" });
   
   const systemInstruction = `
 あなたの役割は、売れない理由を構造として翻訳することです。
